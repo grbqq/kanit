@@ -1,0 +1,35 @@
+====================================================================
+kanit demo: the same scanner against a vulnerable app and a patched one
+====================================================================
+
+target mode: vulnerable (http://127.0.0.1:59218)
+KANIT  idor  http://127.0.0.1:59218
+--------------------------------------------------------------------
+VERIFIED (1)
+  [high] KANIT-IDOR-002
+        Object-level authorization bypass on /api/users/2
+        proof: A session for 'alice' can read the record owned by 'bob' at /api/users/2.
+        evidence: HTTP 200, body sha256 fd7df337c223e44e
+REJECTED (1) — claims that could not be proven are not findings
+  KANIT-IDOR-003  Object-level authorization bypass on /api/users/3
+        - expected victim marker is missing from the attack response
+        - victim session did not return the marker; resource ownership is unclear
+--------------------------------------------------------------------
+score 75/100   verified 1   unverified 1
+
+target mode: secure (http://127.0.0.1:59234)
+KANIT  idor  http://127.0.0.1:59234
+--------------------------------------------------------------------
+VERIFIED (0) — nothing proven, so nothing claimed
+REJECTED (2) — claims that could not be proven are not findings
+  KANIT-IDOR-002  Object-level authorization bypass on /api/users/2
+        - expected HTTP 200 from the attack, got 403
+        - expected victim marker is missing from the attack response
+  KANIT-IDOR-003  Object-level authorization bypass on /api/users/3
+        - expected HTTP 200 from the attack, got 403
+        - expected victim marker is missing from the attack response
+        - victim session did not return the marker; resource ownership is unclear
+--------------------------------------------------------------------
+score 100/100   verified 0   unverified 2
+
+demo PASSED: proven finding in vulnerable mode, no invented finding in secure mode

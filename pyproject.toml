@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kanit"
+version = "0.1.0"
+description = "Evidence-first security findings for AI agents: no working proof, no finding."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Naim Taşlı" }]
+keywords = ["security", "ai-agents", "skill", "poc", "evidence", "appsec", "idor"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+kanit = "kanit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kanit*"]
+
+[project.urls]
+Homepage = "https://github.com/grbqq/kanit"

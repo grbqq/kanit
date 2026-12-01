@@ -1,0 +1,207 @@
+{
+  "schema": "kanit/1",
+  "target": "http://127.0.0.1:59250",
+  "scenario": "idor",
+  "options": {
+    "attacker": "alice",
+    "victim": "bob"
+  },
+  "started_at": "2026-12-01T14:56:38+00:00",
+  "finished_at": "2026-12-01T14:56:38+00:00",
+  "summary": {
+    "verified": 1,
+    "unverified": 1,
+    "score": 75
+  },
+  "findings": [
+    {
+      "id": "KANIT-IDOR-002",
+      "title": "Object-level authorization bypass on /api/users/2",
+      "severity": "high",
+      "scenario": "idor",
+      "verified": true,
+      "assertion": "A session for 'alice' can read the record owned by 'bob' at /api/users/2.",
+      "evidence": {
+        "checks": {
+          "replay_identical": true,
+          "auth_required": true,
+          "victim_owns_resource": true,
+          "cross_user_leak": true
+        },
+        "attack": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/2",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:1fa1b2"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "fd7df337c223e44ef8f35e7dc326b8350b2f122eef707738f5d95c12141f130e",
+            "excerpt": "{\"id\": 2, \"user\": \"bob\", \"email\": \"bob@kanit.demo\", \"secret\": \"BOB-PRIVATE-NOTE-7f3a\"}"
+          }
+        },
+        "control_anonymous": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/2",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 401,
+            "reason": "Unauthorized",
+            "content_type": "application/json",
+            "body_sha256": "9b8b1075116e96d4a553d2bebe707d678820549aad24e2357c741cc8a476fd13",
+            "excerpt": "{\"error\": \"login required\"}"
+          }
+        },
+        "control_owner": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/2",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:54405d"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "fd7df337c223e44ef8f35e7dc326b8350b2f122eef707738f5d95c12141f130e",
+            "excerpt": "{\"id\": 2, \"user\": \"bob\", \"email\": \"bob@kanit.demo\", \"secret\": \"BOB-PRIVATE-NOTE-7f3a\"}"
+          }
+        },
+        "control_own_resource": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/1",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:1fa1b2"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "417da042691c5966335aff53a64ce5acc9cacc8adb9855c5e7f81523a92ec7a3",
+            "excerpt": "{\"id\": 1, \"user\": \"alice\", \"email\": \"alice@kanit.demo\", \"note\": \"alice-public-note\"}"
+          }
+        }
+      },
+      "remediation": "Check object ownership server-side on every read, not just authentication. Return 404 (not 403) for objects the caller does not own."
+    }
+  ],
+  "unverified_claims": [
+    {
+      "id": "KANIT-IDOR-003",
+      "title": "Object-level authorization bypass on /api/users/3",
+      "severity": "high",
+      "scenario": "idor",
+      "verified": false,
+      "assertion": "A session for 'alice' can read the record owned by 'bob' at /api/users/3.",
+      "rejected_because": [
+        "expected victim marker is missing from the attack response",
+        "victim session did not return the marker; resource ownership is unclear"
+      ],
+      "evidence": {
+        "checks": {
+          "replay_identical": true,
+          "auth_required": true,
+          "victim_owns_resource": false,
+          "cross_user_leak": true
+        },
+        "attack": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/3",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:1fa1b2"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "d768de471a1759f8d06273dd99b8fe197025ae82d539813d2113ab2fff244de2",
+            "excerpt": "{\"id\": 3, \"user\": \"carol\", \"email\": \"carol@kanit.demo\", \"note\": \"carol-public-note\"}"
+          }
+        },
+        "control_anonymous": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/3",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 401,
+            "reason": "Unauthorized",
+            "content_type": "application/json",
+            "body_sha256": "9b8b1075116e96d4a553d2bebe707d678820549aad24e2357c741cc8a476fd13",
+            "excerpt": "{\"error\": \"login required\"}"
+          }
+        },
+        "control_owner": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/3",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:54405d"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "d768de471a1759f8d06273dd99b8fe197025ae82d539813d2113ab2fff244de2",
+            "excerpt": "{\"id\": 3, \"user\": \"carol\", \"email\": \"carol@kanit.demo\", \"note\": \"carol-public-note\"}"
+          }
+        },
+        "control_own_resource": {
+          "request": {
+            "method": "GET",
+            "path": "/api/users/1",
+            "headers": {
+              "User-Agent": "kanit/0.1",
+              "Accept": "application/json",
+              "Cookie": "sha256:1fa1b2"
+            },
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "response": {
+            "status": 200,
+            "reason": "OK",
+            "content_type": "application/json",
+            "body_sha256": "417da042691c5966335aff53a64ce5acc9cacc8adb9855c5e7f81523a92ec7a3",
+            "excerpt": "{\"id\": 1, \"user\": \"alice\", \"email\": \"alice@kanit.demo\", \"note\": \"alice-public-note\"}"
+          }
+        }
+      }
+    }
+  ]
+}

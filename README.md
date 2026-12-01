@@ -1,5 +1,9 @@
 # kanit
 
+[![ci](https://github.com/grbqq/kanit/actions/workflows/ci.yml/badge.svg)](https://github.com/grbqq/kanit/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/grbqq/kanit?color=blue)](https://github.com/grbqq/kanit/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Evidence-first security findings for AI agents. No working proof, no finding.**
 
 AI agents hallucinate vulnerabilities. They read a handler, "see" a missing

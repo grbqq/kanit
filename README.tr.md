@@ -15,6 +15,16 @@ deterministik ve meşru bir kontrol isteğinden farklı bir istek/yanıt çifti
 Diğer "AI pentester" araçları *"ne yanlış olabilir?"* sorusunu yanıtlar.
 kanit *"neyi kanıtladın?"* sorusunu yanıtlar — cevap "hiçbir şey" ise bunu söyler.
 
+## Kurulum
+
+```bash
+pip install kanit-sec   # PyPI adı: kanit-sec -> komut: kanit
+kanit demo --scan
+```
+
+`kanit` adı PyPI'da başka bir kanban aracına ait; bu yüzden dağıtım adı
+`kanit-sec`, komut adı `kanit` kalıyor.
+
 ## Hızlı başlangıç
 
 ```bash

@@ -40,6 +40,16 @@ That matters more as agents get pointed at your codebase: an agent that invents
 a critical finding now costs you a triage cycle; at CI scale it costs you trust
 in the whole tool.
 
+## Install
+
+```bash
+pip install kanit-sec   # PyPI name: kanit-sec -> command: kanit
+kanit demo --scan
+```
+
+`kanit` is already taken on PyPI by an unrelated kanban tool, so the
+distribution is `kanit-sec`; the console command stays `kanit`.
+
 ## Quickstart
 
 ```bash
